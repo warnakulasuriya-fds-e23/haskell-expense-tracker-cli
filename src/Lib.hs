@@ -1,2 +1,2 @@
-module Lib (isValidDate)  where
+module Lib (parseDateString)  where
 import Project.Expense
