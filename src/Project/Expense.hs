@@ -3,17 +3,16 @@ module Project.Expense where
 data ExpenseInputError = ExpenseDateError | ExpenseCategoryError | ExpenseDescriptionError | ExpenseAmountError deriving Show
 
 data ExpenseCategory = Food | Transport | Equipment | Software | Office | Other
-data Date = Date {day :: Int, month :: Int, year :: Int} deriving Show
+data ExpenseDate = ExpenseDate {day :: Int, month :: Int, year :: Int} deriving Show
 data ExpenseData = ExpenseData
     {
         id :: String,
-        date :: String,
+        date :: ExpenseDate,
         category :: ExpenseCategory,
         description :: String,
         amount :: Float
     }
 -- TODO: id needs to be its own type auto assigning value programmatically
--- TODO: date needs to be its own type
 -- TODO: description needs to be its own type with max 100 characters
 -- TODO: amount needs to be its own type or something like that to enforce that its positive and only allowable upto two decimal places
 
@@ -25,7 +24,7 @@ isValidDate date month year = validity
         yearValidity = 10000 > year && year > 1000
         validity = dateValidity && monthValidity && yearValidity
 
-parseDateString :: String -> Either ExpenseInputError Date
+parseDateString :: String -> Either ExpenseInputError ExpenseDate
 parseDateString input = let 
     inputLength = length input
     lengthValidity = inputLength == 10
@@ -39,11 +38,12 @@ parseDateString input = let
             yearStr = drop 6 inputString
             yearInt = read yearStr :: Int
             returnValue = if (isValidDate dayInt monthInt yearInt) 
-                then Right Date {day = dayInt, month = monthInt, year = yearInt }
+                then Right ExpenseDate {day = dayInt, month = monthInt, year = yearInt }
                 else Left ExpenseDateError
         in returnValue ) input
         else Left ExpenseDateError
     in returnValue
+
 
 
 
