@@ -1,5 +1,5 @@
 module Main (main) where
-import Lib(parseDateString) 
+import Lib(parseDateString, isValidDescryption) 
 main :: IO ()
 main = do
     -- putStrLn "Hi, what would you like to do?"
@@ -9,5 +9,10 @@ main = do
     dateInput <- getLine
     let result = parseDateString dateInput
     putStrLn (show result)
+
+    putStrLn "Enter Short description of expense"
+    descriptionInput <- getLine
+    let descriptionValidation = isValidDescryption descriptionInput
+    putStrLn (show descriptionValidation) 
     
 

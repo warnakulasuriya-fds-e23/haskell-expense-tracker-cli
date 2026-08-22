@@ -19,6 +19,7 @@ data ExpenseData = ExpenseData
 isValidDate :: Int -> Int -> Int -> Bool
 isValidDate date month year = validity
     where
+        -- TODO: improve date validity checking using external libraries (gregorian calendar based date verification)
         dateValidity =  31 >= date && date > 0
         monthValidity = 12 >= month && month > 0
         yearValidity = 10000 > year && year > 1000
@@ -26,6 +27,7 @@ isValidDate date month year = validity
 
 parseDateString :: String -> Either ExpenseInputError ExpenseDate
 parseDateString input = let 
+    -- TODO: Try to use external library or regex to make parsing more elegant.
     inputLength = length input
     lengthValidity = inputLength == 10
     returnValue = if lengthValidity 
@@ -44,6 +46,11 @@ parseDateString input = let
         else Left ExpenseDateError
     in returnValue
 
+isValidDescryption :: String -> Bool
+isValidDescryption descriptionStr = let
+    descriptionLength = length descriptionStr
+    returnValue = descriptionLength < 100
+    in returnValue
 
 
 
