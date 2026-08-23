@@ -66,26 +66,19 @@ parseDescription input = returnValue
 isValidAmount :: Float -> Bool
 isValidAmount amount = validity 
     where
-        amountStr = show amount
-        -- check whether decimal places present
-        decimalplacesValidity = if elem '.' amountStr 
-            then let
-                -- split the amount string and count decimal places
-                segments = splitOn "." amountStr
-                decimalplaces = segments !! 1
-                numDecimalPlaces = length decimalplaces
-                valid = if numDecimalPlaces < 2 then True else False
-                in valid
-            else True
-        positivityValidity = amount > 0
-        validity = decimalplacesValidity && positivityValidity
+        validity = amount > 0
+
+roundAmount :: Float -> Float
+-- Rounds to two decimal places
+roundAmount amount  = fromInteger (round (amount * 100))/ 100 
 
 parseAmount :: String -> Either ExpenseInputError ExpenseAmount
 parseAmount input = returnValue 
     where
         -- TODO implementing readMaybe would be runtime safe
         amount = read input :: Float
-        validity = isValidAmount amount
+        roundedAmount = roundAmount amount
+        validity = isValidAmount roundedAmount
         returnValue = if validity 
             then Right (ExpenseAmount amount) 
             else Left ExpenseAmountError
