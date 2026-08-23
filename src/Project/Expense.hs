@@ -4,12 +4,13 @@ data ExpenseInputError = ExpenseDateError | ExpenseCategoryError | ExpenseDescri
 
 data ExpenseCategory = Food | Transport | Equipment | Software | Office | Other
 data ExpenseDate = ExpenseDate {day :: Int, month :: Int, year :: Int} deriving Show
+newtype ExpenseDescription = ExpenseDescription String deriving Show
 data ExpenseData = ExpenseData
     {
         id :: String,
         date :: ExpenseDate,
         category :: ExpenseCategory,
-        description :: String,
+        description :: ExpenseDescription,
         amount :: Float
     }
 -- TODO: id needs to be its own type auto assigning value programmatically
@@ -52,5 +53,12 @@ isValidDescryption descriptionStr = let
     returnValue = descriptionLength < 100
     in returnValue
 
+parseDescription :: String -> Either ExpenseInputError ExpenseDescription
+parseDescription input = returnValue 
+    where
+        validity = isValidDescryption input
+        returnValue = if validity 
+            then Right (ExpenseDescription input)
+            else Left ExpenseDescriptionError
 
 

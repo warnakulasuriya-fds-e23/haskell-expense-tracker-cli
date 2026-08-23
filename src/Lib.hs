@@ -1,2 +1,6 @@
-module Lib (parseDateString,isValidDescryption)  where
+module Lib (
+    parseDateString,
+    isValidDescryption,
+    parseDescription
+    )  where
 import Project.Expense
