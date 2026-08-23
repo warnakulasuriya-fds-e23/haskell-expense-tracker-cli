@@ -1,10 +1,12 @@
 module Project.Expense where
-
+import Data.List.Split
+import Debug.Trace
 data ExpenseInputError = ExpenseDateError | ExpenseCategoryError | ExpenseDescriptionError | ExpenseAmountError deriving Show
 
 data ExpenseCategory = Food | Transport | Equipment | Software | Office | Other
 data ExpenseDate = ExpenseDate {day :: Int, month :: Int, year :: Int} deriving Show
 newtype ExpenseDescription = ExpenseDescription String deriving Show
+newtype ExpenseAmount = ExpenseAmount Float deriving Show
 data ExpenseData = ExpenseData
     {
         id :: String,
@@ -60,5 +62,35 @@ parseDescription input = returnValue
         returnValue = if validity 
             then Right (ExpenseDescription input)
             else Left ExpenseDescriptionError
+
+isValidAmount :: Float -> Bool
+isValidAmount amount = validity 
+    where
+        amountStr = show amount
+        -- check whether decimal places present
+        decimalplacesValidity = if elem '.' amountStr 
+            then let
+                -- split the amount string and count decimal places
+                segments = splitOn "." amountStr
+                decimalplaces = segments !! 1
+                numDecimalPlaces = length decimalplaces
+                valid = if numDecimalPlaces < 2 then True else False
+                in valid
+            else True
+        positivityValidity = amount > 0
+        validity = decimalplacesValidity && positivityValidity
+
+parseAmount :: String -> Either ExpenseInputError ExpenseAmount
+parseAmount input = returnValue 
+    where
+        -- TODO implementing readMaybe would be runtime safe
+        amount = read input :: Float
+        validity = isValidAmount amount
+        returnValue = if validity 
+            then Right (ExpenseAmount amount) 
+            else Left ExpenseAmountError
+
+
+
 
 

@@ -1,6 +1,6 @@
 module Lib (
     parseDateString,
-    isValidDescryption,
-    parseDescription
+    parseDescription,
+    parseAmount
     )  where
 import Project.Expense
