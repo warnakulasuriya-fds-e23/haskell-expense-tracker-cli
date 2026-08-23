@@ -16,8 +16,6 @@ data ExpenseData = ExpenseData
         amount :: Float
     }
 -- TODO: id needs to be its own type auto assigning value programmatically
--- TODO: description needs to be its own type with max 100 characters
--- TODO: amount needs to be its own type or something like that to enforce that its positive and only allowable upto two decimal places
 
 isValidDate :: Int -> Int -> Int -> Bool
 isValidDate date month year = validity
