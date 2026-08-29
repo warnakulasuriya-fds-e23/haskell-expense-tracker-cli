@@ -1,5 +1,6 @@
 module Lib (
     parseDateString,
+    parseCategory,
     parseDescription,
     parseAmount
     )  where

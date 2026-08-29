@@ -1,19 +1,23 @@
 module Project.Expense where
 import Data.List.Split
 import Debug.Trace
+import Data.UUID (UUID)
+import Data.UUID.V4 (nextRandom)
+import System.Exit
 data ExpenseInputError = ExpenseDateError | ExpenseCategoryError | ExpenseDescriptionError | ExpenseAmountError deriving Show
 
-data ExpenseCategory = Food | Transport | Equipment | Software | Office | Other
+data ExpenseCategory = Food | Transport | Equipment | Software | Office | Other deriving Show
 data ExpenseDate = ExpenseDate {day :: Int, month :: Int, year :: Int} deriving Show
 newtype ExpenseDescription = ExpenseDescription String deriving Show
 newtype ExpenseAmount = ExpenseAmount Float deriving Show
+newtype ExpenseId = ExpenseId UUID
 data ExpenseData = ExpenseData
     {
-        id :: String,
+        uuid :: UUID,
         date :: ExpenseDate,
         category :: ExpenseCategory,
         description :: ExpenseDescription,
-        amount :: Float
+        amount :: ExpenseAmount
     }
 -- TODO: id needs to be its own type auto assigning value programmatically
 
@@ -46,6 +50,15 @@ parseDateString input = let
         in returnValue ) input
         else Left ExpenseDateError
     in returnValue
+
+parseCategory :: String -> ExpenseCategory
+parseCategory input
+    | input `elem` ["Food", "food"] = Food
+    | input `elem` ["Transport", "transport"] = Food
+    | input `elem` ["Equipment", "equipment"] = Food
+    | input `elem` ["Software", "software"] = Food
+    | input `elem` ["Office", "office"] = Food
+    | otherwise = Other
 
 isValidDescryption :: String -> Bool
 isValidDescryption descriptionStr = let
@@ -80,6 +93,34 @@ parseAmount input = returnValue
         returnValue = if validity 
             then Right (ExpenseAmount amount) 
             else Left ExpenseAmountError
+
+
+groupExpenseData :: UUID -> ExpenseDate -> ExpenseCategory -> ExpenseDescription -> ExpenseAmount -> ExpenseData
+groupExpenseData uuid date category description amount = ExpenseData
+            {
+                uuid = uuid,
+                date = date ,
+                category = category,
+                description = description,
+                amount = amount
+            }
+
+exitDueToExpenseError:: ExpenseInputError -> IO ()
+exitDueToExpenseError error = do
+    -- QUESTION: what does the $ in following statement do?
+    putStrLn $ "ExpenseInputError: " ++ (show error)
+    exitFailure
+
+-- processExpense :: UUID -> String -> String -> String -> String -> IO ()
+-- processExpense uuid dateStr categoryStr descriptionStr amountStr = do
+--     let parsedDate = parseDateString dateStr
+--     let dateValue :: ExpenseDate
+--     let dateValue = case pasedDate of 
+--         Left error -> exitDueToExpenseError error
+--         Right date -> date
+--     let parsedCategory = parseCategory categoryStr
+--     let parsedDescription = parseDescription descriptionStr
+--     let parsedAmount = parseAmount amountStr
 
 
 
