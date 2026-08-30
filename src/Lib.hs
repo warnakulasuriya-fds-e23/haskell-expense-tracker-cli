@@ -1,7 +1,4 @@
 module Lib (
-    parseDateString,
-    parseCategory,
-    parseDescription,
-    parseAmount
+    processExpense
     )  where
 import Project.Expense

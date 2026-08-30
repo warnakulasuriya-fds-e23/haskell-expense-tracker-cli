@@ -18,7 +18,7 @@ data ExpenseData = ExpenseData
         category :: ExpenseCategory,
         description :: ExpenseDescription,
         amount :: ExpenseAmount
-    }
+    } deriving Show
 -- TODO: id needs to be its own type auto assigning value programmatically
 
 isValidDate :: Int -> Int -> Int -> Bool
@@ -105,22 +105,35 @@ groupExpenseData uuid date category description amount = ExpenseData
                 amount = amount
             }
 
-exitDueToExpenseError:: ExpenseInputError -> IO ()
+exitDueToExpenseError:: ExpenseInputError -> IO a
 exitDueToExpenseError error = do
     -- QUESTION: what does the $ in following statement do?
     putStrLn $ "ExpenseInputError: " ++ (show error)
     exitFailure
 
--- processExpense :: UUID -> String -> String -> String -> String -> IO ()
--- processExpense uuid dateStr categoryStr descriptionStr amountStr = do
---     let parsedDate = parseDateString dateStr
---     let dateValue :: ExpenseDate
---     let dateValue = case pasedDate of 
---         Left error -> exitDueToExpenseError error
---         Right date -> date
---     let parsedCategory = parseCategory categoryStr
---     let parsedDescription = parseDescription descriptionStr
---     let parsedAmount = parseAmount amountStr
+processExpense :: UUID -> String -> String -> String -> String -> IO ()
+processExpense uuid dateStr categoryStr descriptionStr amountStr = do
+    let parsedDate = parseDateString dateStr
+    dateValue <- case parsedDate of 
+        Left error -> exitDueToExpenseError error
+        Right date -> pure date
+
+    let categoryValue = parseCategory categoryStr
+
+    let parsedDescription = parseDescription descriptionStr
+    descriptionValue <- case parsedDescription of 
+        Left error -> exitDueToExpenseError error
+        Right description -> pure description
+
+    let parsedAmount = parseAmount amountStr
+    amountValue <- case parsedAmount of 
+        Left error -> exitDueToExpenseError error
+        Right amount -> pure amount
+    
+    let expenseData = groupExpenseData uuid dateValue categoryValue descriptionValue amountValue
+    putStrLn (show expenseData)
+
+
 
 
 
